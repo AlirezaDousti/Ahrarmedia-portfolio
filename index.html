@@ -1,0 +1,643 @@
+
+<!DOCTYPE html image:ssrc>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ahrar media |نمونه کار</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg:#090909;
+    --surface:#121212;
+    --white:#f5f5f5;
+    --gray:#929292;
+    --accent:#c5a46d;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--white);font-family:'Vazirmatn',sans-serif;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+button{font:inherit}
+
+/* LOADER */
+.loader{
+    position:fixed;inset:0;background:#080808;z-index:9999;
+    display:grid;place-items:center;transition:transform 1s;
+}
+.loader.hide{transform:translateY(-100%)}
+.loader-content{text-align:center}
+.loader-content span{font-size:35px;letter-spacing:8px;font-weight:900}
+.loader-content small{color:var(--gray);letter-spacing:3px}
+.loader-line{height:2px;width:200px;background:#333;margin:20px auto;overflow:hidden}
+.loader-line:after{
+    content:"";display:block;height:100%;width:100%;
+    background:var(--accent);animation:loading 1.4s infinite;
+}
+@keyframes loading{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+
+/* CURSOR */
+.cursor,.cursor-follower{
+    position:fixed;border-radius:50%;pointer-events:none;z-index:9998;
+    transform:translate(-50%,-50%);
+}
+.cursor{width:7px;height:7px;background:var(--accent)}
+.cursor-follower{width:35px;height:35px;border:1px solid var(--accent);transition:width .3s,height .3s}
+body:has(a:hover) .cursor-follower{width:55px;height:55px}
+
+/* NAVBAR */
+.navbar{
+    height:90px;padding:0 8%;display:flex;align-items:center;
+    justify-content:space-between;position:fixed;width:100%;top:0;z-index:1000;
+    transition:.3s;
+}
+.navbar.scrolled{
+    height:70px;background:#090909dd;backdrop-filter:blur(15px);
+    border-bottom:1px solid #222;
+}
+.logo{font-size:36px;font-weight:900}
+.logo span{color:var(--accent)}
+.nav-links{display:flex;gap:35px}
+.nav-links a{color:#aaa;font-size:13px;transition:.3s}
+.nav-links a:hover{color:var(--accent)}
+.nav-btn{border:1px solid #444;padding:12px 22px;border-radius:30px;font-size:12px;transition:.3s}
+.nav-btn:hover{background:var(--accent);color:#000}
+.menu-toggle{display:none;background:none;border:0}
+
+/* HERO */
+.hero{
+    min-height:100vh;padding:150px 10% 100px;display:flex;
+    align-items:center;justify-content:space-between;position:relative;overflow:hidden;
+}
+.hero-content{width:55%;z-index:2}
+.eyebrow{color:var(--accent);font-size:13px;display:flex;align-items:center;gap:10px}
+.eyebrow i{width:8px;height:8px;background:var(--accent);border-radius:50%;box-shadow:0 0 15px var(--accent)}
+.hero h1{font-size:clamp(45px,6vw,85px);line-height:1.5;margin:25px 0;font-weight:900}
+.gradient-text,.section-heading h2 span{color:var(--accent)}
+.hero-content p{color:var(--gray);max-width:500px;line-height:2.4;font-size:14px}
+.hero-buttons{display:flex;gap:15px;margin-top:35px}
+.primary-btn,.secondary-btn{display:inline-block;padding:15px 25px;border-radius:4px;font-size:13px;transition:.3s}
+.primary-btn{background:var(--accent);color:#111;font-weight:700}
+.primary-btn:hover{transform:translateY(-5px);box-shadow:0 10px 35px #c5a46d40}
+.secondary-btn{border:1px solid #444}
+.secondary-btn:hover{border-color:var(--accent);color:var(--accent)}
+.hero-stats{display:flex;gap:55px;margin-top:65px}
+.hero-stats div{display:flex;flex-direction:column}
+.hero-stats strong{font-size:32px;color:var(--accent)}
+.hero-stats span{color:var(--gray);font-size:12px}
+.hero-bg-text{position:absolute;font-size:250px;font-weight:900;color:#ffffff05;left:-30px;bottom:30px;pointer-events:none}
+
+/* HERO VISUAL */
+.hero-visual{width:400px;height:400px;position:relative;display:grid;place-items:center}
+.visual-glow{position:absolute;width:300px;height:300px;background:#c5a46d22;filter:blur(90px);border-radius:50%}
+.visual-circle{
+    width:290px;height:290px;border:1px solid #c5a46d70;border-radius:50%;
+    display:grid;place-items:center;animation:rotate 25s linear infinite;
+    box-shadow:0 0 80px #c5a46d12;
+}
+.circle-inner{
+    width:245px;height:245px;border:1px dashed #777;border-radius:50%;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    animation:rotateBack 25s linear infinite;
+}
+.circle-inner span{font-size:11px;letter-spacing:5px;color:var(--accent)}
+.circle-inner strong{font-size:38px;line-height:1.1;text-align:center;margin:15px}
+.circle-inner small{font-size:10px;color:#888}
+@keyframes rotate{to{transform:rotate(360deg)}}
+@keyframes rotateBack{to{transform:rotate(-360deg)}}
+.floating-card{
+    position:absolute;padding:12px 20px;background:#181818;border:1px solid #333;
+    font-size:11px;letter-spacing:2px;animation:float 4s ease-in-out infinite;
+}
+.card-one{top:40px;right:0}
+.card-two{bottom:55px;left:-30px;animation-delay:1s}
+.card-three{bottom:10px;right:40px;animation-delay:2s}
+@keyframes float{50%{transform:translateY(-15px)}}
+.scroll-indicator{position:absolute;bottom:30px;left:10%;font-size:9px;letter-spacing:3px;color:#888;display:flex;gap:12px;align-items:center}
+.scroll-indicator span{height:35px;width:1px;background:var(--accent)}
+
+/* GENERAL */
+.section{padding:120px 10%}
+.section-heading{margin-bottom:65px}
+.section-label{color:var(--accent);letter-spacing:3px;font-size:10px}
+.section-heading h2{font-size:45px;margin-top:15px;font-weight:900}
+.section-heading p{color:var(--gray);font-size:13px;margin-top:15px}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.about-text h3{font-size:30px;line-height:2;margin-bottom:25px}
+.about-text h3 span{color:var(--accent)}
+.about-text p{color:var(--gray);line-height:2.6;font-size:14px}
+.text-link{display:inline-block;color:var(--accent);margin-top:30px;border-bottom:1px solid var(--accent);padding-bottom:8px}
+.about-box{
+    min-height:350px;background:linear-gradient(135deg,#202020,#101010);
+    border:1px solid #333;padding:45px;display:flex;flex-direction:column;
+    justify-content:center;position:relative;overflow:hidden;
+}
+.about-box:after{
+    content:"";position:absolute;width:250px;height:250px;border:1px solid #c5a46d40;
+    border-radius:50%;left:-80px;bottom:-120px;
+}
+.about-symbol{font-size:70px;font-weight:900;color:var(--accent)}
+.about-box span{color:#888;letter-spacing:4px;font-size:10px}
+.about-box strong{font-size:55px;line-height:1.1;margin:20px 0}
+.about-box small{color:var(--accent);letter-spacing:3px}
+
+/* PROJECTS */
+.projects{background:#0e0e0e}
+.filter-buttons.filter-buttons{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:12px;
+    flex-wrap:wrap;
+    margin-bottom:40px;
+    width:100%;
+}
+.filter-btn{padding:10px 22px;background:transparent;border:1px solid #333;color:#999;cursor:pointer;font-size:12px;transition:.3s}
+.filter-btn.active,.filter-btn:hover{background:var(--accent);color:#111;border-color:var(--accent)}
+.project-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:35px}
+.project-card{transition:opacity .3s,transform .3s}
+.project-card.hidden{display:none}
+.project-image{
+    height:330px;position:relative;display:flex;align-items:center;
+    justify-content:center;overflow:hidden;
+}
+.project-image:before{
+    content:"";position:absolute;width:240px;height:240px;border:1px solid #ffffff55;
+    border-radius:50%;transition:.6s;
+}
+.project-card:hover .project-image:before{transform:scale(1.6) rotate(45deg)}
+.project-image>span{position:absolute;top:20px;right:25px;color:#ffffff88;font-size:12px}
+.project-image strong{font-size:43px;text-align:center;letter-spacing:5px;line-height:1.2;z-index:1;direction:ltr}
+.image-one{background:linear-gradient(135deg,#58452e,#17120e)}
+.image-two{background:linear-gradient(135deg,#282a44,#111)}
+.image-three{background:linear-gradient(135deg,#29544b,#101b18)}
+.image-four{background:linear-gradient(135deg,#6d402d,#21120e)}
+.image-five{background:linear-gradient(135deg,#403e31,#161510)}
+.image-six{background:linear-gradient(135deg,#49314b,#171019)}
+.project-overlay{
+    position:absolute;inset:0;background:#000b;display:grid;place-items:center;
+    opacity:0;transition:.4s;letter-spacing:3px;color:var(--accent);font-size:12px;
+}
+.project-card:hover .project-overlay{opacity:1}
+.project-info{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+.project-info h3{font-size:16px}
+.project-info span,.project-info b{font-size:11px;color:#888}
+.project-info b{color:var(--accent)}
+
+/* SKILLS */
+.skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:45px}
+.skill-top{display:flex;justify-content:space-between;margin-bottom:15px}
+.skill-top h3{font-size:14px;direction:ltr}
+.skill-top span{color:var(--accent);font-size:13px}
+.skill-track{height:4px;background:#292929;overflow:hidden}
+.skill-track span{display:block;height:100%;width:0;background:var(--accent);transition:width 1.5s cubic-bezier(.2,.8,.2,1)}
+.software-list{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-top:90px;padding-top:35px;border-top:1px solid #292929}
+.software-list span{font-size:12px;letter-spacing:2px;color:#777}
+
+/* CONTACT */
+.contact{padding-bottom:120px}
+.contact-box{padding:90px 40px;text-align:center;border:1px solid #333;background:radial-gradient(ellipse at center,#292115,#101010 70%)}
+.contact-box h2{font-size:clamp(35px,5vw,65px);line-height:1.6;margin:25px auto}
+.contact-box h2 span{color:var(--accent)}
+.contact-box p{color:var(--gray);margin-bottom:30px}
+.social-links{display:flex;justify-content:center;gap:35px;margin-top:65px}
+.social-links a{color:#999;font-size:12px;transition:.3s}
+.social-links a:hover{color:var(--accent)}
+
+/* FOOTER */
+footer{
+    min-height:100px;padding:25px 10%;border-top:1px solid #222;
+    display:flex;align-items:center;justify-content:space-between;
+}
+footer p,footer>span{color:#777;font-size:11px}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(45px);transition:opacity .9s,transform .9s}
+.reveal.show{opacity:1;transform:translateY(0)}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+    .hero{flex-direction:column;text-align:center;padding-top:160px}
+    .hero-content{width:100%}
+    .hero-content p{margin:auto}
+    .hero-buttons,.hero-stats{justify-content:center}
+    .hero-visual{margin-top:50px}
+    .eyebrow{justify-content:center}
+    .about-grid{grid-template-columns:1fr;gap:40px}
+    .nav-links{gap:15px}
+}
+@media(max-width:650px){
+    .navbar{padding:0 6%}
+    .nav-btn{display:none}
+    .menu-toggle{display:flex;flex-direction:column;gap:7px;cursor:pointer}
+    .menu-toggle span{width:27px;height:2px;background:white}
+    .nav-links{
+        position:absolute;top:75px;right:5%;left:5%;background:#171717;
+        border:1px solid #333;padding:25px;flex-direction:column;display:none;
+    }
+    .nav-links.open{display:flex}
+    .hero h1{font-size:43px}
+    .hero-visual{transform:scale(.8);margin-top:10px}
+    .hero-stats{gap:25px}
+    .hero-stats strong{font-size:25px}
+    .section{padding:80px 7%}
+    .section-heading h2{font-size:35px}
+    .project-grid,.skills-grid{grid-template-columns:1fr}
+    .project-image{height:280px}
+    .about-box strong{font-size:45px}
+    .contact-box{padding:65px 20px}
+    .social-links{gap:18px}
+    footer{flex-direction:column;gap:15px;text-align:center}
+    .cursor,.cursor-follower{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+    *,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOADER -->
+<div class="loader">
+    <div class="loader-content">
+        <span>CREATIVE</span>
+        <div class="loader-line"></div>
+        <small>LOADING EXPERIENCE</small>
+    </div>
+</div>
+
+<!-- CURSOR -->
+<div class="cursor"></div>
+<div class="cursor-follower"></div>
+
+<!-- NAVBAR -->
+<header class="navbar">
+    <a href="#" class="logo">A<span>.</span></a>
+    <nav class="nav-links">
+        <a href="#home">خانه</a>
+        <a href="#about">درباره من</a>
+        <a href="#projects">نمونه‌کارها</a>
+        <a href="#skills">مهارت‌ها</a>
+        <a href="#contact">ارتباط</a>
+    </nav>
+    <a href="#contact" class="nav-btn">شروع همکاری ↗</a>
+    <button class="menu-toggle" aria-label="باز کردن منو">
+        <span></span><span></span>
+    </button>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div class="hero-bg-text">DESIGN</div>
+
+    <div class="hero-content reveal">
+        <span class="eyebrow"><i></i>نمونه کار های تیم گرافیکی احرار مدیا</span>
+        <h1>ایده‌ها را <span class="gradient-text">زندگی</span> می‌بخشم.</h1>
+        <p>تیم گرافیکی احرار مدیا داری تیم رسانه ای قوی با خدمات طراحی گرافیک و تدوین</p>
+
+        <div class="hero-buttons">
+            <a href="#projects" class="primary-btn">مشاهده پروژه‌ها ↗</a>
+            <a href="#about" class="secondary-btn">درباره ما</a>
+        </div>
+
+        <div class="hero-stats">
+            <div><strong class="counter" data-target="30">0</strong><span>پروژه طراحی</span></div>
+            <div><strong class="counter" data-target="15">0</strong><span>مشتری راضی</span></div>
+            <div><strong class="counter" data-target="4">0</strong><span>سال تجربه</span></div>
+        </div>
+    </div>
+
+    <div class="hero-visual reveal">
+        <div class="visual-glow"></div>
+        <div class="visual-circle">
+            <div class="circle-inner">
+                <span>Portfolio</span>
+                <strong>Ahrar<br>Media</strong>
+                <small>DESIGN / 2026</small>
+            </div>
+        </div>
+        <div class="floating-card card-one">✳ DESIGN</div>
+        <div class="floating-card card-two">✦ Portfolio</div>
+        <div class="floating-card card-three"  rtl >تاسیس:1401</div>
+    </div>
+
+    <div class="scroll-indicator"><span></span> SCROLL TO EXPLORE</div>
+</section>
+
+<!-- ABOUT -->
+<section class="about section" id="about">
+    <div class="section-heading reveal">
+        <span class="section-label">01 / ABOUT ME</span>
+        <h2>کمی درباره <span>من</span></h2>
+    </div>
+
+    <div class="about-grid">
+        <div class="about-text reveal">
+            <p>
+
+من علیرضا دوستی هستم؛ طراح گرافیک و مؤسس تیم رسانه‌ای احرار مدیا. حدود ۳ تا ۴ ساله که به‌صورت جدی در دنیای طراحی گرافیک فعالیت می‌کنم؛ مسیری که برای من فقط یک شغل نیست، بلکه فرصتیه برای تبدیل ایده‌ها به تصویر و خلق چیزهایی که بتونن تأثیر خودشون رو بذارن.
+
+در این سال‌ها فرصت همکاری با افراد، تیم‌ها، مجموعه‌ها و کسب‌وکارهای مختلفی رو داشتم و تجربه‌های ارزشمندی در پروژه‌های متنوع طراحی به دست آوردم. از طراحی هویت بصری و اقلام تبلیغاتی گرفته تا تولید محتوای گرافیکی و پروژه‌های رسانه‌ای.
+
+همیشه سعی کردم در هر پروژه، فراتر از یک طراحی معمولی فکر کنم؛ جزئیات رو جدی بگیرم، به نیاز مخاطب توجه کنم و اثری خلق کنم که در عین زیبایی، هدف مشخصی داشته باشه.
+
+حالا در کنار تیم احرار مدیا، با انگیزه‌ای بیشتر از قبل به مسیرم ادامه می‌دم؛ مسیری که هنوز کلی ایده برای اجرا شدن و تجربه‌های تازه برای ساختن داره.</p>
+            <a href="#contact" class="text-link">فقط یک کلیک تا شرایط هکاری با تیم ما↗</a>
+        </div>
+
+        <div class="about-box reveal">
+            <div class="about-symbol">A.</div>
+            <span>THINK DIFFERENT</span>
+            <strong>CREATE<br>BETTER.</strong>
+            <small>VISUAL DESIGNER</small>
+        </div>
+    </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects section" id="projects">
+    <div class="section-heading reveal">
+        <span class="section-label">02 / SELECTED WORKS</span>
+        <h2>پروژه‌های <span>منتخب</span></h2>
+        <p>مجموعه‌ای از ایده‌هایی که به واقعیت تبدیل شده‌اند.</p>
+    </div>
+
+    <div class="filter-buttons reveal">
+        <button class="filter-btn active" data-filter="all">همه</button>
+        <button class="filter-btn" data-filter="branding">هویت بصری</button>
+        <button class="filter-btn" data-filter="poster">منو کافه و رستوران</button>
+         <button class="filter-btn" data-filter="poster">جلد و صفحه آرایی کتاب</button>
+         <button class="filter-btn" data-filter="poster">بروشور</button>
+         <button class="filter-btn" data-filter="poster">کاتالوگ محصولات</button>
+         <button class="filter-btn" data-filter="poster">بسته بندی محصول</button>
+         <button class="filter-btn" data-filter="poster">لیبل محصول</button>
+          <button class="filter-btn" data-filter="poster">لوگو</button>
+           <button class="filter-btn" data-filter="poster">سربرگ اداری</button>
+            <button class="filter-btn" data-filter="poster">پاکت نامه اداری</button>
+        <button class="filter-btn" data-filter="banner">بنر سایت</button>
+        <button class="filter-btn" data-filter="card">کارت ویزیت</button>
+    </div>
+
+    <div class="project-grid">
+        <article class="project-card reveal" data-category="branding">
+            <div class="project-image image-one"><span>01</span><strong>BRAND<br>IDENTITY</strong><div class="project-overlay">VIEW PROJECT ↗</div></div>
+            <div class="project-info"><div><h3>هویت بصری برند</h3><span>Branding</span></div><b>01</b></div>
+        </article>
+
+        <article class="project-card reveal" data-category="poster">
+            <div class="project-image image-two"><span>02</span><strong>VISUAL<br>STORY</strong><div class="project-overlay">VIEW PROJECT ↗</div></div>
+            <div class="project-info"><div><h3>پوستر تبلیغاتی</h3><span>Poster Design</span></div><b>02</b></div>
+        </article>
+
+        <article class="project-card reveal" data-category="banner">
+            <div class="project-image image-three"><span>03</span><strong>CREATIVE<br>CAMPAIGN</strong><div class="project-overlay">VIEW PROJECT ↗</div></div>
+            <div class="project-info"><div><h3>بنر تبلیغاتی</h3><span>Banner Design</span></div><b>03</b></div>
+        </article>
+
+        <article class="project-card reveal" data-category="card">
+            <div class="project-image image-four"><span>04</span><strong>BUSINESS<br>IDENTITY</strong><div class="project-overlay">VIEW PROJECT ↗</div></div>
+            <div class="project-info"><div><h3>کارت ویزیت</h3><span>Business Card</span></div><b>04</b></div>
+        </article>
+
+        <article class="project-card reveal" data-category="branding">
+            <div class="project-image image-five"><span>05</span><strong>VISUAL<br>BRANDING</strong><div class="project-overlay">VIEW PROJECT ↗</div></div>
+            <div class="project-info"><div><h3>طراحی هویت برند</h3><span>Brand Identity</span></div><b>05</b></div>
+        </article>
+
+        <article class="project-card reveal" data-category="poster">
+            <div class="project-image image-six"><span>06</span><strong>ART<br>DIRECTION</strong><div class="project-overlay">VIEW PROJECT ↗</div></div>
+            <div class="project-info"><div><h3>طراحی پوستر</h3><span>Poster Design</span></div><b>06</b></div>
+        </article>
+    </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills section" id="skills">
+    <div class="section-heading reveal">
+        <span class="section-label">03 / MY EXPERTISE</span>
+        <h2>مهارت‌های <span>من</span></h2>
+    </div>
+
+    <div class="skills-grid">
+        <div class="skill-item reveal">
+            <div class="skill-top"><h3>Adobe Photoshop</h3><span>90%</span></div>
+            <div class="skill-track"><span data-width="90%"></span></div>
+        </div>
+        <div class="skill-item reveal">
+            <div class="skill-top"><h3>Adobe Illustrator</h3><span>75%</span></div>
+            <div class="skill-track"><span data-width="75%"></span></div>
+        </div>
+        <div class="skill-item reveal">
+            <div class="skill-top"><h3>HTML / CSS</h3><span>70%</span></div>
+            <div class="skill-track"><span data-width="70%"></span></div>
+        </div>
+        <div class="skill-item reveal">
+            <div class="skill-top"><h3>JavaScript</h3><span>55%</span></div>
+            <div class="skill-track"><span data-width="55%"></span></div>
+        </div>
+    </div>
+
+    <div class="software-list reveal">
+        <span>PHOTOSHOP</span>
+        <span>ILLUSTRATOR</span>
+        <span>AFTER EFFECTS</span>
+        <span>FIGMA</span>
+        <span>HTML</span>
+        <span>CSS</span>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact section" id="contact">
+    <div class="contact-box reveal">
+        <span class="section-label">04 / LET'S TALK</span>
+        <h2>بیایید چیزی <span>متفاوت</span> خلق کنیم.</h2>
+        <p>برای شروع یک همکاری خلاقانه آماده‌ام.</p>
+        <a href="mailto:gmail.com" class="primary-btn">ارسال پیام ↗</a>
+
+        <div class="social-links">
+            <a href="#">Instagram ↗</a>
+            <a href="#">Telegram ↗</a>
+            <a href="#">Eitaa ↗</a>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+    <a href="#" class="logo">A<span>.</span></a>
+    <p>طراحی شده با خلاقیت و کمی کدنویسی ♥</p>
+    <span>© 2026 ALL RIGHTS RESERVED</span>
+</footer>
+
+<script>
+// PRELOADER
+window.addEventListener("load",()=>{
+    setTimeout(()=>{
+        document.querySelector(".loader").classList.add("hide");
+    },1200);
+});
+
+// CUSTOM CURSOR
+const cursor=document.querySelector(".cursor");
+const follower=document.querySelector(".cursor-follower");
+let mouseX=0,mouseY=0,followerX=0,followerY=0;
+
+document.addEventListener("mousemove",e=>{
+    mouseX=e.clientX;
+    mouseY=e.clientY;
+    cursor.style.left=mouseX+"px";
+    cursor.style.top=mouseY+"px";
+});
+
+function animateCursor(){
+    followerX+=(mouseX-followerX)*.12;
+    followerY+=(mouseY-followerY)*.12;
+    follower.style.left=followerX+"px";
+    follower.style.top=followerY+"px";
+    requestAnimationFrame(animateCursor);
+}
+
+if(window.matchMedia("(pointer:fine)").matches)animateCursor();
+
+// NAVBAR SCROLL
+const navbar=document.querySelector(".navbar");
+window.addEventListener("scroll",()=>{
+    navbar.classList.toggle("scrolled",window.scrollY>50);
+});
+
+// MOBILE MENU
+const menuToggle=document.querySelector(".menu-toggle");
+const navLinks=document.querySelector(".nav-links");
+
+menuToggle.addEventListener("click",()=>{
+    navLinks.classList.toggle("open");
+});
+
+document.querySelectorAll(".nav-links a").forEach(link=>{
+    link.addEventListener("click",()=>{
+        navLinks.classList.remove("open");
+    });
+});
+
+// SCROLL REVEAL
+const observer=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+        if(entry.isIntersecting){
+            entry.target.classList.add("show");
+            observer.unobserve(entry.target);
+        }
+    });
+},{threshold:.15});
+
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+
+// PROJECT FILTER
+const filterButtons=document.querySelectorAll(".filter-btn");
+const projects=document.querySelectorAll(".project-card");
+
+filterButtons.forEach(button=>{
+    button.addEventListener("click",()=>{
+        filterButtons.forEach(btn=>btn.classList.remove("active"));
+        button.classList.add("active");
+
+        const filter=button.dataset.filter;
+
+        projects.forEach(project=>{
+            const category=project.dataset.category;
+
+            if(filter==="all"||category===filter){
+                project.classList.remove("hidden");
+                project.animate([
+                    {opacity:0,transform:"translateY(25px)"},
+                    {opacity:1,transform:"translateY(0)"}
+                ],{duration:450,easing:"ease-out"});
+            }else{
+                project.classList.add("hidden");
+            }
+        });
+    });
+});
+
+// ANIMATED COUNTERS
+const counters=document.querySelectorAll(".counter");
+
+const counterObserver=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+        if(entry.isIntersecting){
+            const counter=entry.target;
+            const target=Number(counter.dataset.target);
+            const duration=1500;
+            const startTime=performance.now();
+
+            function updateCounter(time){
+                const progress=Math.min((time-startTime)/duration,1);
+                const eased=1-Math.pow(1-progress,4);
+                counter.textContent=Math.floor(target*eased);
+
+                if(progress<1)requestAnimationFrame(updateCounter);
+            }
+
+            requestAnimationFrame(updateCounter);
+            counterObserver.unobserve(counter);
+        }
+    });
+},{threshold:.5});
+
+counters.forEach(counter=>counterObserver.observe(counter));
+
+// SKILLS ANIMATION
+const skillObserver=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+        if(entry.isIntersecting){
+            entry.target.style.width=entry.target.dataset.width;
+            skillObserver.unobserve(entry.target);
+        }
+    });
+},{threshold:.5});
+
+document.querySelectorAll(".skill-track span").forEach(bar=>{
+    skillObserver.observe(bar);
+});
+
+// HERO PARALLAX
+const heroVisual=document.querySelector(".hero-visual");
+
+if(window.matchMedia("(pointer:fine)").matches){
+    document.addEventListener("mousemove",e=>{
+        const x=(window.innerWidth/2-e.clientX)/35;
+        const y=(window.innerHeight/2-e.clientY)/35;
+        heroVisual.style.transform=`translate(${x}px,${y}px)`;
+    });
+}
+
+// PROJECT 3D TILT
+document.querySelectorAll(".project-card").forEach(card=>{
+    card.addEventListener("mousemove",e=>{
+        const rect=card.getBoundingClientRect();
+        const x=e.clientX-rect.left;
+        const y=e.clientY-rect.top;
+        const rotateY=(x/rect.width-.5)*5;
+        const rotateX=(.5-y/rect.height)*5;
+
+        card.style.transform=
+        `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+    });
+
+    card.addEventListener("mouseleave",()=>{
+        card.style.transform="perspective(800px) rotateX(0) rotateY(0)";
+    });
+});
+</script>
+
+</body>
+</html>
